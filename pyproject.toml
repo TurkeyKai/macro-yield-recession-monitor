@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "macro-yield-recession-monitor"
+version = "0.1.0"
+description = "Zero-dependency Macro Yield-Curve Recession Probability & Policy-Rate Monitor: NY Fed Estrella-Mishkin probit, Sahm Rule unemployment trigger, Taylor Rule implied Fed Funds & warm SVG reports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Kai Teng (TurkeyKai)"}]
+dependencies = []
+
+[project.scripts]
+macro-monitor = "macro_monitor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
