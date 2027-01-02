@@ -8,7 +8,12 @@ from typing import Sequence
 from .engine import MacroSignal
 
 
-def render_macro_report_html(signals: Sequence[MacroSignal], output_path: str | Path | None = None) -> str:
+def render_macro_report_html(
+    signals: Sequence[MacroSignal],
+    output_path: str | Path | None = None,
+    briefing: str | None = None,
+    used_lm_studio: bool = False,
+) -> str:
     """Render standalone warm editorial HTML with Recession Probability & Yield Spread SVGs."""
     latest = signals[-1]
     w, h = 860, 200
@@ -58,6 +63,11 @@ def render_macro_report_html(signals: Sequence[MacroSignal], output_path: str | 
         for s in signals[-10:]
     )
 
+    brief_card = ""
+    if briefing:
+        src = "Local LM Studio Live" if used_lm_studio else "Offline Deterministic Fallback"
+        brief_card = f'<div class="card"><h2 style="margin:0 0 8px;font-size:16px;color:#7c2d12">Macro Strategist Memo ({src})</h2><pre style="white-space:pre-wrap;font-family:inherit;margin:0;font-size:13px;">{briefing}</pre></div>'
+
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Macro Yield-Curve Recession &amp; Policy-Rate Monitor</title>
@@ -91,7 +101,7 @@ th{{color:#9a3412;font-size:11px;text-transform:uppercase;letter-spacing:.05em}}
   <h2 style="margin:0 0 10px;font-size:16px;color:#7c2d12">Recent Monthly Macro Regime Log (Last 10 Months)</h2>
   <table><thead><tr><th>Date</th><th>10Y-3M</th><th>10Y-2Y</th><th>NY Fed Prob</th><th>Sahm</th><th>Taylor Rate</th><th>Policy Stance</th><th>Regime</th></tr></thead>
   <tbody>{rows_html}</tbody></table>
-</div></div></body></html>"""
+</div>{brief_card}</div></body></html>"""
 
     if output_path is not None:
         p = Path(output_path)
